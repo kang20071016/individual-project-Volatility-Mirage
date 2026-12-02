@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Volatility Mirage：A 股低波动异象互动研究平台。看走势、做实验、试预测，和小股一起追问为什么。">
+<title>Volatility Mirage · A 股低波动异象互动研究平台</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
+<body class="dark"><div class="ambient"></div><div class="layout">
+<aside class="sidebar"><div class="sidebrand"><span class="brandmark">◇</span><div><strong>VOLATILITY</strong><small>RESEARCH LAB</small></div></div>
+<div class="side-section"><span class="eyebrow">APPEARANCE</span><label class="field-label" for="theme">页面颜色</label><div class="segmented"><button id="dark-theme" type="button">夜航深色</button><button id="light-theme" type="button">晨光浅色</button></div></div>
+<div class="side-section"><span class="eyebrow">YOUR EXPERIMENT</span><h2>自己动手试一试</h2>
+<label class="field-label" for="mode">数据模式 <span class="hint" title="真实模式是 100 股探索样本；模拟模式只用于练习，不是市场结论">ⓘ</span></label><select id="mode"><option value="real">真实研究样本</option><option value="demo">模拟交互演示</option></select>
+<label class="field-label" for="start">样本年份</label><div class="year-row"><select id="start"></select><span>至</span><select id="end"></select></div>
+<label class="field-label">板块，可多选</label><div class="checks"><label><input type="checkbox" name="board" value="主板" checked> 主板</label><label><input type="checkbox" name="board" value="创业板" checked> 创业板</label><label><input type="checkbox" name="board" value="科创板" checked> 科创板</label></div>
+<label class="field-label" for="measure">波动率口径</label><select id="measure"></select>
+<label class="field-label" for="weight">组合权重</label><select id="weight"></select>
+<p id="filter-note" class="small-note"></p></div>
+<div class="side-footer"><span class="live-dot"></span> 教学研究样本 · 非实时行情<br><a href="https://github.com/kang20071016/individual-project-Volatility-Mirage" target="_blank" rel="noopener">查看 GitHub 源码 ↗</a></div>
+</aside>
+<main class="main"><div class="hero"><div class="hero-top"><span class="eyebrow">A-SHARE INTERACTIVE RESEARCH LAB</span><span class="hero-symbol">✦</span></div><h1>Volatility <em>Mirage</em></h1><p>A 股低波动异象互动研究平台 · 看走势、做实验、试预测，再和小股一起追问“为什么”。</p></div>
+<div class="source-row"><span id="source-tag" class="pill">Tushare Pro · 100 股探索样本</span><span id="source-caption">真实样本截至 2025 年 12 月；适合练习检验问题，不代替今天的全市场行情。</span></div>
+<nav class="tabs" aria-label="功能页面"><button type="button" data-tab="overview" class="active">发现与实验</button><button type="button" data-tab="forecast">预测挑战</button><button type="button" data-tab="evidence">证据与数据</button><button type="button" data-tab="chat">小股研究室</button><a class="game-entry" href="/game">进入 Mirage Lab 游戏</a></nav>
+<div id="content" aria-live="polite"><div class="panel">正在准备研究数据…</div></div>
+<footer class="footer">Volatility Mirage · 课程研究展示 · 历史情景实验不能预测实时市场</footer>
+</main></div></body></html>

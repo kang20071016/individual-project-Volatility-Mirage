@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync,mkdirSync,realpathSync,copyFileSync} from "node:fs";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const source=readFileSync(path.join(root,"worker","index.js"),"utf8");
+const rows=readFileSync(path.join(root,"source-data","portfolio_monthly.csv"),"utf8").trim().split(/\r?\n/).slice(1).map(line=>{const [date,board,decile,ret,n]=line.split(",");return [date.slice(0,7),board,Number(decile),Number(ret),Number(n)]});
+if(rows.length<1000) throw new Error("Research data is incomplete");
+let output=source;
+for(const [token,value] of Object.entries({__HTML_PAYLOAD__:readFileSync(path.join(root,"site","index.html"),"utf8"),__CSS_PAYLOAD__:readFileSync(path.join(root,"site","app.css"),"utf8"),__JS_PAYLOAD__:readFileSync(path.join(root,"site","app.js"),"utf8"),__GAME_HTML_PAYLOAD__:readFileSync(path.join(root,"site","game.html"),"utf8"),__GAME_CSS_PAYLOAD__:readFileSync(path.join(root,"site","game.css"),"utf8"),__GAME_JS_PAYLOAD__:readFileSync(path.join(root,"site","game.js"),"utf8"),__DATA_PAYLOAD__:JSON.stringify(rows)})) output=output.replace(token,JSON.stringify(value));
+const dist=path.join(root,"dist");
+mkdirSync(path.join(dist,"server"),{recursive:true});mkdirSync(path.join(dist,".openai"),{recursive:true});
+if(!realpathSync(dist).startsWith(realpathSync(root)+path.sep)) throw new Error("Invalid output path");
+writeFileSync(path.join(dist,"server","index.js"),output,"utf8");
+copyFileSync(path.join(root,".openai","hosting.json"),path.join(dist,".openai","hosting.json"));
+console.log(`Built ${rows.length} portfolio records`);

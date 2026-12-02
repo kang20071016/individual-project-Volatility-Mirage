@@ -249,36 +249,9 @@ with lab:
     if backtest["tests"]:
         st.markdown(f'<div class="vm-note"><b>先检验一下：</b>用过去 12 个月均值猜下个月，在 {backtest["tests"]} 次历史回看中，平均猜错约 <b>{backtest["mae_pp"]:.2f} 个百分点</b>；如果每次都猜 0，平均误差是 <b>{backtest["zero_mae_pp"]:.2f} 个百分点</b>。误差越小越好，但它不保证未来也如此。</div>', unsafe_allow_html=True)
     st.divider()
-    st.subheader("小游戏：波动侦探")
-    st.write("只看前 3 个月，猜下一月 D1 还是 D10 领先。猜完就揭晓，看看历史走势有多会‘骗人’。")
-    game_key = (source, start, end, board, measure, weight)
-    if st.session_state.get("game_key") != game_key:
-        st.session_state.game_key = game_key
-        st.session_state.game_index = 0
-        st.session_state.game_score = 0
-        st.session_state.game_count = 0
-        st.session_state.game_revealed = False
-    if len(spread) >= 4:
-        index = st.session_state.game_index % (len(spread) - 3)
-        recent_three = spread.iloc[index:index + 3]
-        target_month = spread.index[index + 3]
-        actual_gap = spread.iloc[index + 3] * 100
-        st.markdown(f'<div class="vm-note">线索：前 3 个月 D1－D10 合计 <b>{recent_three.sum()*100:+.2f} 个百分点</b>。下一关是 <b>{target_month:%Y 年 %m 月}</b>。</div>', unsafe_allow_html=True)
-        guess = st.radio("你的直觉？", ["D1 低波领先", "D10 高波领先"], horizontal=True)
-        if not st.session_state.game_revealed and st.button("揭晓答案", type="primary"):
-            st.session_state.game_revealed = True
-            st.session_state.game_count += 1
-            if (actual_gap >= 0 and guess.startswith("D1")) or (actual_gap < 0 and guess.startswith("D10")):
-                st.session_state.game_score += 1
-        if st.session_state.game_revealed:
-            winner = "D1 低波" if actual_gap >= 0 else "D10 高波"
-            st.info(f"揭晓：{winner}领先，实际差值 {actual_gap:+.2f} 个百分点。历史的三个月给了线索，却没法保证下一月。你已猜对 {st.session_state.game_score}/{st.session_state.game_count} 题。")
-            if st.button("再来一题"):
-                st.session_state.game_index += 1
-                st.session_state.game_revealed = False
-                st.rerun()
-    else:
-        st.info("这个筛选结果不足 4 个月，换个年份就能玩。")
+    st.subheader("Mirage Lab · 波动研究所")
+    st.write("想把研究做成一场完整的单机经营游戏？管理团队与经费，写下月度判断，再逐月揭晓历史样本结果。游戏有独立界面、三个 12 个月章节与自动存档。")
+    st.link_button("进入 Mirage Lab 游戏", "https://volatility-mirage-kang.beige-rook-4134.chatgpt.site/game", type="primary")
 with evidence:
     st.subheader("证据到底有多强？")
     st.write("一张图看起来很有说服力，但我们还得问：差距有多大、持续了多久、会不会只是样本碰巧如此？")
