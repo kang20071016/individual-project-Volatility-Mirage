@@ -36,6 +36,10 @@ div[data-baseweb='select']>div,div[data-testid='stChatInput']{background:__SURFA
 div[data-testid='stChatInput'] textarea{color:__TEXT__}
 div[data-testid='stChatMessage']{background:__SURFACE__;border:1px solid __BORDER__;border-radius:16px;margin:.75rem 0}
 div[data-testid='stChatMessageAvatar'] img{border-radius:50%;border:2px solid __BORDER__;background:__SURFACE2__}
+.vm-table-scroll{overflow-x:auto;border:1px solid __BORDER__;border-radius:12px;background:__SURFACE__}
+.vm-table{width:100%;border-collapse:collapse;background:__SURFACE__;color:__TEXT__;font-size:.84rem}
+.vm-table th,.vm-table td{border-bottom:1px solid __BORDER__;padding:.6rem .75rem;text-align:left;white-space:nowrap}
+.vm-table th{background:__SURFACE2__;color:__TEXT__}
 .vm-hero{position:relative;overflow:hidden;background:linear-gradient(115deg,__SURFACE__ 55%,__SURFACE2__);border:1px solid __BORDER__;border-radius:22px;padding:1.35rem 1.8rem;margin:.25rem 0 1.8rem;box-shadow:0 14px 35px rgba(0,0,0,.08)}
 .vm-hero:before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:__ACCENT__}
 .vm-brand{color:__ACCENT__;font:700 .7rem Consolas,monospace;letter-spacing:.22em;margin-bottom:.35rem}
@@ -63,6 +67,14 @@ if light:
     .stApp [data-testid='stTooltipIcon']{color:#667b78!important}
     [role='listbox']{background:#fbf7ef!important;color:#273e43!important}
     [role='option']{color:#273e43!important}
+    .stExpander details,.stExpander summary{background:#fbf7ef!important;color:#273e43!important;border-color:#d6cdbf!important}
+    .stExpander summary p,.stExpander summary span,.stExpander summary svg{color:#273e43!important;fill:#273e43!important}
+    .stExpander details[open] > div{background:#fbf7ef!important;color:#273e43!important}
+    .vm-table-scroll{overflow-x:auto;border:1px solid #d6cdbf;border-radius:12px;background:#fbf7ef}
+    .vm-table{width:100%;border-collapse:collapse;background:#fbf7ef;color:#273e43;font-size:.84rem}
+    .vm-table th,.vm-table td{border-bottom:1px solid #d6cdbf;padding:.6rem .75rem;text-align:left;white-space:nowrap}
+    .vm-table th{background:#eee8de;color:#273e43}
+    .stApp [data-testid='stMetricValue']{font-size:clamp(1.22rem,1.8vw,1.8rem)!important;white-space:normal!important;overflow-wrap:anywhere}
     </style>""", unsafe_allow_html=True)
 
 @st.cache_data
@@ -329,7 +341,8 @@ with evidence:
     audit_path = Path(__file__).parent / "data" / "raw" / "pilot" / "audit.json"
     if audit_path.exists():
         audit_rows = json.loads(audit_path.read_text(encoding="utf-8"))
-        st.dataframe(pd.DataFrame(audit_rows), width="stretch", hide_index=True)
+        audit_table = pd.DataFrame(audit_rows).to_html(index=False, border=0, classes="vm-table", escape=True)
+        st.markdown(f'<div class="vm-table-scroll">{audit_table}</div>', unsafe_allow_html=True)
         st.caption("探针只验证数据能否正确读取；两只股票还不足以研究整个市场。")
         pilot_frames = []
         for path in sorted(audit_path.parent.glob("*_*.csv")):

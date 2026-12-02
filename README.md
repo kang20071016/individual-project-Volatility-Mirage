@@ -2,6 +2,10 @@
 
 A 股低波动异象互动研究平台。默认展示 Tushare Pro 的 100 股分层探索样本；另有模拟模式。访客可以切换深色或暖米白主题，比较板块和组合，在预测挑战里做历史情景推演与小游戏，再向“小股”追问。
 
+## 在线演示
+
+**[直接打开 Volatility Mirage 在线演示](https://volatility-mirage-kang.beige-rook-4134.chatgpt.site/)**。这个地址可直接在浏览器打开，无需启动本地服务。在线演示是本项目的网页版本；下方的 `localhost` 地址仅用于本机预览。
+
 ## 本地运行
 
 ```powershell
